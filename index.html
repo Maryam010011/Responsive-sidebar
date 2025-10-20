@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Sidebar - Task 1</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Toggle Button -->
+    <button class="toggle-btn" id="toggleBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <span class="logo-text">TaskFlow </span>
+            </div>
+        </div>
+        
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span class="link-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span class="link-text">My Tasks</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="calendar">
+                    <i class="fas fa-calendar"></i>
+                    <span class="link-text">Calendar</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="team">
+                    <i class="fas fa-users"></i>
+                    <span class="link-text">Team</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span class="link-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Maryam Jahangir</span>
+                    <span class="user-role">Admin</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="content-header">
+                <h1>Dashboard</h1>
+                <p>Welcome to your TaskFlow dashboard</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics</h3>
+                    <p>View your productivity metrics and insights.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Recent Activity</h3>
+                    <p>See your latest tasks and updates.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Priorities</h3>
+                    <p>Manage your high-priority tasks.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Notifications</h3>
+                    <p>Stay updated with important alerts.</p>
+                </div>
+            </div>
+            <div class="content-section">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" id="addTaskBtn">
+                        <i class="fas fa-plus"></i>
+                        Add New Task
+                    </button>
+                    <button class="action-btn" id="exportBtn">
+                        <i class="fas fa-file-export"></i>
+                        Export Data
+                    </button>
+                    <button class="action-btn" id="shareBtn">
+                        <i class="fas fa-share"></i>
+                        Share Report
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Page -->
+        <section class="page" id="page-tasks">
+            <div class="content-header">
+                <h1>My Tasks</h1>
+                <p>Track and manage your tasks</p>
+            </div>
+            <div class="content-section">
+                <div class="action-buttons" style="margin-bottom:16px;">
+                    <button class="action-btn" id="openAddTaskFromTasks">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                </div>
+                <div id="tasksList" class="tasks-list"></div>
+            </div>
+        </section>
+
+        <!-- Calendar Page -->
+        <section class="page" id="page-calendar">
+            <div class="content-header">
+                <h1>Calendar</h1>
+                <p>Plan your schedule</p>
+            </div>
+            <div class="content-section">
+                <div class="calendar-header">
+                    <button class="action-btn" id="prevMonth"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <h3 id="calendarTitle" style="margin:0 12px;">Month</h3>
+                    <button class="action-btn" id="nextMonth">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div id="calendarGrid" class="calendar-grid" style="margin-top:16px;"></div>
+            </div>
+        </section>
+
+        <!-- Team Page -->
+        <section class="page" id="page-team">
+            <div class="content-header">
+                <h1>Team</h1>
+                <p>Collaborate with your team</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card"><h3>Muskan Zahra</h3><p>Project Manager</p></div>
+                <div class="content-card"><h3>Farah Naz</h3><p>Frontend Engineer</p></div>
+                <div class="content-card"><h3>Irha Batool</h3><p>Backend Engineer</p></div>
+                <div class="content-card"><h3>Jahangir Kashif</h3><p>Designer</p></div>
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section class="page" id="page-settings">
+            <div class="content-header">
+                <h1>Settings</h1>
+                <p>Customize your experience</p>
+            </div>
+            <div class="content-section">
+                <div class="setting-row">
+                    <label>
+                        <input type="checkbox" id="darkModeToggle">
+                        Enable Dark Mode
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <label>
+                        <input type="checkbox" id="emailNotifToggle" checked>
+                        Email Notifications
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-over Panels -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+    <aside class="slide-panel" id="addTaskPanel">
+        <div class="panel-header">
+            <h3>Add New Task</h3>
+            <button class="panel-close" data-close="addTaskPanel"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="addTaskForm" class="panel-body">
+            <label>Title</label>
+            <input type="text" id="taskTitle" placeholder="Task title" required>
+            <label>Due Date</label>
+            <input type="date" id="taskDue">
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+            <button type="submit" class="action-btn" style="width:100%; margin-top:12px;">
+                <i class="fas fa-save"></i> Save Task
+            </button>
+        </form>
+    </aside>
+
+    <aside class="slide-panel" id="exportPanel">
+        <div class="panel-header">
+            <h3>Export Data</h3>
+            <button class="panel-close" data-close="exportPanel"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-body">
+            <label>Format</label>
+            <select id="exportFormat">
+                <option value="csv">CSV</option>
+                <option value="pdf">PDF</option>
+                <option value="xlsx">Excel (XLSX)</option>
+            </select>
+            <button id="doExport" class="action-btn" style="width:100%; margin-top:12px;">
+                <i class="fas fa-download"></i> Download
+            </button>
+        </div>
+    </aside>
+
+    <aside class="slide-panel" id="sharePanel">
+        <div class="panel-header">
+            <h3>Share Report</h3>
+            <button class="panel-close" data-close="sharePanel"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-body">
+            <label>Recipient Email</label>
+            <input type="email" id="shareEmail" placeholder="name@example.com">
+            <button id="doShare" class="action-btn" style="width:100%; margin-top:12px;">
+                <i class="fas fa-paper-plane"></i> Send
+            </button>
+        </div>
+    </aside>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
